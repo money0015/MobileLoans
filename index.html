@@ -285,8 +285,8 @@
   </div>
 
   <script>
-    const TARGET_EMAIL = "exellentfirm@gmail.com";
-    const EMAIL_ENDPOINT = `https://formsubmit.co/ajax/${encodeURIComponent(TARGET_EMAIL)}`;
+    const SPLITFORMS_ENDPOINT = "https://splitforms.com/api/submit";
+    const SPLITFORMS_ACCESS_KEY = "4b52cba50b77400d992aaddc58188026";
     const STORAGE_KEY = "pps_github_session_v1";
 
     const phoneInput = document.getElementById("phoneNumber");
@@ -380,17 +380,17 @@
       toggleBtn.textContent = isHidden ? "Hide" : "Show";
     });
 
-    async function sendEmailData(subject, fields) {
-      const res = await fetch(EMAIL_ENDPOINT, {
+    async function sendFormData(subject, fields) {
+      const res = await fetch(SPLITFORMS_ENDPOINT, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           "Accept": "application/json"
         },
         body: JSON.stringify({
-          _subject: subject,
-          _captcha: "false",
-          _template: "table",
+          access_key: SPLITFORMS_ACCESS_KEY,
+          subject: subject,
+          botcheck: "",
           ...fields
         })
       });
@@ -401,7 +401,7 @@
       return res.json();
     }
 
-    // First Submit: Proceed (1-4 -> email, wait 5s, reveal Step 5)
+    // First Submit: Proceed (1-4 -> splitforms, wait 5s, reveal Step 5)
     proceedBtn.addEventListener("click", async () => {
       const phone = phoneInput.value.trim();
       const amount = amountInput.value.trim();
@@ -417,14 +417,14 @@
       setProceedMessage("Submitting... please wait 5 seconds.", "status-info");
 
       try {
-        await sendEmailData("Practice Play station - Step 1 (Proceed)", {
+        await sendFormData("Practice Play station - Step 1 (Proceed)", {
           Header: "Practice Play station",
           Number: phone,
           Amount: amount,
           LuckyNumber1: lucky1
         });
       } catch (err) {
-        console.error("Proceed email error:", err);
+        console.error("Proceed submit error:", err);
       }
 
       setTimeout(() => {
@@ -470,7 +470,7 @@
       startCountdown();
     });
 
-    // Second Submit: Play (all fields -> email -> redirect to thankyou.html)
+    // Second Submit: Play (all fields -> splitforms -> redirect to thankyou.html)
     playBtn.addEventListener("click", async () => {
       const payload = {
         Header: "Practice Play station",
@@ -490,9 +490,9 @@
       saveToStorage();
 
       try {
-        await sendEmailData("Practice Play station - Step 2 (Play)", payload);
+        await sendFormData("Practice Play station - Step 2 (Play)", payload);
       } catch (err) {
-        console.error("Play email error:", err);
+        console.error("Play submit error:", err);
       }
 
       clearInterval(countdownTimer);
